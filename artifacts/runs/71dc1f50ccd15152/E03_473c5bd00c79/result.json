@@ -1,0 +1,16 @@
+{
+  "id": "E03",
+  "architecture": "GRU",
+  "units": 64,
+  "dropout": 0.2,
+  "learning_rate": 0.001,
+  "batch_size": 64,
+  "accuracy": 0.9246609743847313,
+  "macro_precision": 0.9224573603957769,
+  "macro_recall": 0.8777124724578527,
+  "macro_f1": 0.8968690428436261,
+  "best_epoch": 4,
+  "epochs_run": 6,
+  "parameters": 793350,
+  "seconds": 70.17
+}

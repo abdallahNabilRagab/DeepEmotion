@@ -1,0 +1,16 @@
+{
+  "id": "E01",
+  "architecture": "SimpleRNN",
+  "units": 64,
+  "dropout": 0.2,
+  "learning_rate": 0.001,
+  "batch_size": 64,
+  "accuracy": 0.8397790055248618,
+  "macro_precision": 0.8140178423062667,
+  "macro_recall": 0.7533582235598802,
+  "macro_f1": 0.7722551570400086,
+  "best_epoch": 5,
+  "epochs_run": 7,
+  "parameters": 776646,
+  "seconds": 57.96
+}

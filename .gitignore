@@ -1,0 +1,32 @@
+# Python environments, bytecode, and test/tool caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Jupyter-generated state
+.ipynb_checkpoints/
+
+# Local environment variables and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.*
+secrets.*
+.streamlit/secrets.toml
+
+# Local datasets and sensitive per-example evaluation data
+/data/*.csv
+/data/manifest.json
+/results/test_errors.csv
+
+# Operating-system and editor files
+.DS_Store
+Thumbs.db
+.vscode/

@@ -1,0 +1,16 @@
+{
+  "id": "E02",
+  "architecture": "LSTM",
+  "units": 64,
+  "dropout": 0.2,
+  "learning_rate": 0.001,
+  "batch_size": 64,
+  "accuracy": 0.9151180311401306,
+  "macro_precision": 0.8985010393123276,
+  "macro_recall": 0.8715972994611646,
+  "macro_f1": 0.8840682199761921,
+  "best_epoch": 5,
+  "epochs_run": 7,
+  "parameters": 801414,
+  "seconds": 81.57
+}

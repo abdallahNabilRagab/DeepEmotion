@@ -1,0 +1,1 @@
+Selected E08 (CNN) by validation macro-F1 0.9076. Its held-out test macro-F1 is 0.8690 and accuracy 0.9235. Validation macro-F1 change versus SimpleRNN: +0.1354. Review the class-specific report and error examples; text emotion classification does not infer a person's actual mental state.

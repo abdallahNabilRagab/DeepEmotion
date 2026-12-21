@@ -1,0 +1,13 @@
+{
+  "training_samples": 15939,
+  "class_counts": {
+    "joy": 5345,
+    "sadness": 4662,
+    "anger": 2152,
+    "fear": 1926,
+    "love": 1289,
+    "surprise": 565
+  },
+  "median_tokens": 17.0,
+  "p95_tokens": 41.0
+}

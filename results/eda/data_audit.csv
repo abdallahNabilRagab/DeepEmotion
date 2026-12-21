@@ -1,0 +1,4 @@
+split,original,invalid,conflicts,duplicates,cross_split_overlap,retained
+train,16000,0,60,1,0,15939
+validation,2000,0,4,0,5,1991
+test,2000,0,0,0,14,1986

@@ -1,0 +1,16 @@
+{
+  "id": "E05",
+  "architecture": "CNN",
+  "units": 128,
+  "dropout": 0.2,
+  "learning_rate": 0.001,
+  "batch_size": 64,
+  "accuracy": 0.9347061778001005,
+  "macro_precision": 0.9208921038484575,
+  "macro_recall": 0.8947669675992281,
+  "macro_f1": 0.9069444313913521,
+  "best_epoch": 4,
+  "epochs_run": 6,
+  "parameters": 793478,
+  "seconds": 29.63
+}
