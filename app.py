@@ -354,8 +354,20 @@ else:
     with profile:
         with st.container(border=True):
             st.markdown("## AN")
-            st.subheader("Abdullah Nabil Ragab")
-            st.caption("DeepEmotion developer")
+            st.subheader("Abdullah Nabil Abdelrahman Ragab")
+            st.markdown(
+                "**AI & ML Engineer | Applied AI Researcher | "
+                "Intelligent Systems & Full-Stack Software Engineer**"
+            )
+            st.caption("M.Sc. in Business Information Systems")
+            st.caption(
+                "Faculty of Commerce and Business Administration, "
+                "Capital University, Egypt"
+            )
+            st.markdown(
+                "**Co-Founder & Chief Executive Officer (CEO)**  \n"
+                "Gradient Academy"
+            )
             st.link_button(
                 "GitHub profile",
                 GITHUB_PROFILE,
@@ -364,14 +376,270 @@ else:
             )
     with details:
         with st.container(border=True):
-            st.subheader("Project focus")
+            st.subheader("Professional profile")
             st.write(
-                "DeepEmotion was developed as a Deep Learning final project, "
-                "exploring neural architectures for English text emotion "
-                "classification and deploying the validation-selected model."
+                "Abdullah Nabil Abdelrahman Ragab is an Artificial Intelligence "
+                "and Machine Learning Engineer, Applied AI Researcher, and "
+                "Intelligent Systems and Full-Stack Software Engineer with an "
+                "interdisciplinary background in artificial intelligence, "
+                "business information systems, data science, and advanced "
+                "software engineering."
             )
-            st.markdown(f"**Project repository:** [DeepEmotion]({GITHUB_REPOSITORY})")
-            st.markdown(f"**Live application:** [Open DeepEmotion]({LIVE_APP})")
+            st.write(
+                "He holds a Master's degree in Business Information Systems "
+                "from the Faculty of Commerce and Business Administration, "
+                "Capital University, Egypt."
+            )
+            st.write(
+                "His work bridges theoretical research and practical "
+                "engineering through intelligent, reliable, explainable, "
+                "scalable, and production-ready AI systems. It combines "
+                "computational methods, statistical modeling, machine learning, "
+                "deep learning, scientific research, and modern software "
+                "engineering to address real-world challenges and support "
+                "evidence-based decision-making."
+            )
+
+    academic, leadership = st.columns(2, gap="large")
+    with academic:
+        st.subheader("Academic background")
+        st.markdown(
+            "**Master of Science (M.Sc.)**  \n"
+            "Business Information Systems  \n"
+            "Faculty of Commerce and Business Administration  \n"
+            "Capital University, Egypt"
+        )
+        st.write(
+            "This background integrates business information systems, "
+            "computational intelligence, data analytics, artificial "
+            "intelligence, intelligent decision support, and applied "
+            "scientific research. His approach emphasizes methodological "
+            "rigor, experimental validation, reproducibility, model "
+            "reliability, and practical application."
+        )
+    with leadership:
+        st.subheader("Professional leadership")
+        st.markdown("**Co-Founder & Chief Executive Officer (CEO)**  \nGradient Academy")
+        st.write(
+            "At Gradient Academy, Abdullah contributes to professional "
+            "technology education, artificial intelligence training, technical "
+            "mentorship, and project-based learning. His educational interests "
+            "include preparing learners and aspiring engineers in AI, machine "
+            "learning, data science, deep learning, and modern software "
+            "development, connecting academic knowledge with professional "
+            "engineering practice and applied projects."
+        )
+
+    st.subheader("Scientific research interests")
+    research_interests = [
+        "Artificial Intelligence",
+        "Computational Intelligence",
+        "Machine Learning",
+        "Deep Learning",
+        "Natural Language Processing",
+        "Generative Artificial Intelligence",
+        "Large Language Models",
+        "Explainable Artificial Intelligence",
+        "Intelligent Decision Support Systems",
+        "Fuzzy Logic and Fuzzy Clustering",
+        "Adaptive and Weighted Fuzzy Intelligence",
+        "Intelligent Recommendation Systems",
+        "Predictive Maintenance",
+        "Remaining Useful Life Estimation",
+        "Industrial Risk Assessment",
+        "Financial Fraud Detection",
+        "Supply Chain Risk Intelligence",
+        "Predictive Analytics",
+        "Uncertainty Quantification",
+        "Model Calibration and Reliability",
+        "Information Governance",
+        "Data Leakage Prevention",
+        "AI-Driven Materials Research",
+        "Intelligent Software Systems",
+    ]
+    interest_columns = st.columns(3, gap="large")
+    interest_groups = (
+        research_interests[:8],
+        research_interests[8:16],
+        research_interests[16:],
+    )
+    for column, interests in zip(interest_columns, interest_groups):
+        with column:
+            st.markdown("\n".join(f"- {interest}" for interest in interests))
+
+    st.subheader("Selected research and development areas")
+    research_areas = [
+        (
+            "A. Intelligent Recommendation Systems",
+            "Research and development of product recommendation frameworks "
+            "integrating metadata-driven representations, fuzzy clustering, "
+            "membership-based information, similarity-based retrieval, and "
+            "systematic recommendation performance evaluation.",
+        ),
+        (
+            "B. Predictive Maintenance and Industrial Intelligence",
+            "Predictive maintenance frameworks integrating machine learning, "
+            "deep learning, remaining useful life estimation, latent "
+            "health-state modeling, uncertainty quantification, calibration, "
+            "and operational reliability assessment.",
+        ),
+        (
+            "C. Financial Fraud Detection",
+            "Multi-stage intelligent fraud detection incorporating behavioral "
+            "analysis, machine learning, abnormality assessment, model "
+            "reliability, risk governance, and evidence-based decision support.",
+        ),
+        (
+            "D. Supply Chain Risk Intelligence",
+            "Early delivery-delay prediction, leakage-aware machine learning, "
+            "explainable AI, predictive analytics, and intelligent operational "
+            "risk assessment.",
+        ),
+        (
+            "E. Intelligent Safety and Decision Support",
+            "Research-oriented intelligent systems for risk assessment, "
+            "inspection prioritization, multi-endpoint prediction, and "
+            "industrial safety decision support.",
+        ),
+        (
+            "F. Fuzzy Computational Intelligence",
+            "Fuzzy C-Means, Adaptive Fuzzy C-Means, Weighted Fuzzy C-Means, "
+            "membership-based representations, intelligent clustering, and "
+            "uncertainty-aware computational approaches.",
+        ),
+        (
+            "G. AI-Driven Materials and Scientific Applications",
+            "Interdisciplinary interests in data-driven materials analysis, "
+            "AI applications in advanced materials and nanotechnology, "
+            "computational modeling, and collaborative scientific research.",
+        ),
+        (
+            "H. Natural Language Processing and Generative AI",
+            "Intelligent text-processing systems, emotion recognition, "
+            "sentiment analysis, deep learning architectures, language models, "
+            "generative AI, and production-oriented NLP applications.",
+        ),
+    ]
+    area_columns = st.columns(2, gap="large")
+    for index, (title, description) in enumerate(research_areas):
+        with area_columns[index % 2]:
+            st.markdown(f"**{title}**\n\n{description}")
+
+    st.subheader("Technical expertise")
+    skill_groups = [
+        (
+            "Artificial Intelligence and Machine Learning",
+            [
+                "Supervised and Unsupervised Learning",
+                "Classification and Regression",
+                "Deep Learning and Artificial Neural Networks",
+                "Convolutional and Recurrent Neural Networks",
+                "LSTM and GRU Architectures",
+                "Transformer Architectures",
+                "Natural Language Processing",
+                "Generative AI and Large Language Models",
+                "Explainable AI and Predictive Analytics",
+                "Fuzzy Computational Intelligence",
+                "Model Calibration and Uncertainty Quantification",
+                "Intelligent Decision Support",
+            ],
+        ),
+        (
+            "Data Science and Computational Tools",
+            [
+                "Python, NumPy, Pandas, and Scikit-learn",
+                "TensorFlow, Keras, and Jupyter Notebook",
+                "Statistical Analysis and Exploratory Data Analysis",
+                "Data Visualization and Feature Engineering",
+                "Model Evaluation and Experimental Benchmarking",
+            ],
+        ),
+        (
+            "Software Engineering and MLOps",
+            [
+                "Full-Stack Software Engineering",
+                "Intelligent Software Systems and Modular Architecture",
+                "API Development and Database Systems",
+                "Git, GitHub, Visual Studio Code, and Linux",
+                "Docker and Computer Networking",
+                "Software Testing and Model Deployment",
+                "Cloud Computing, Streamlit, and MLOps",
+                "Production AI Systems",
+            ],
+        ),
+        (
+            "Scientific Research and Methodology",
+            [
+                "Scientific Research Methodology and Experimental Design",
+                "Statistical Evaluation and Scientific Writing",
+                "Technical Documentation and Research Reproducibility",
+                "Leakage-Aware Experimental Design and Model Validation",
+                "Reliability Assessment and Comparative Benchmarking",
+                "Information Governance",
+                "Evidence-Based Scientific Reporting",
+            ],
+        ),
+    ]
+    skill_columns = st.columns(2, gap="large")
+    for index, (category, skills) in enumerate(skill_groups):
+        with skill_columns[index // 2]:
+            st.markdown(f"**{category}**")
+            st.markdown("\n".join(f"- {skill}" for skill in skills))
+
+    vision, contribution = st.columns(2, gap="large")
+    with vision:
+        st.subheader("Professional vision")
+        st.write(
+            "Abdullah's vision is to advance artificial intelligence through "
+            "scientifically rigorous research, interdisciplinary collaboration, "
+            "innovative engineering, and practical intelligent systems. He "
+            "believes successful AI combines predictive performance, scientific "
+            "transparency, engineering reliability, responsible development, "
+            "and real-world value. His long-term interests include research-"
+            "driven AI, intelligent computational frameworks, scientific "
+            "contribution, and supporting the next generation of AI engineers "
+            "and researchers."
+        )
+    with contribution:
+        st.subheader("Contribution to DeepEmotion")
+        st.write(
+            "Abdullah Nabil Abdelrahman Ragab developed DeepEmotion, an "
+            "educational deep learning application for recognizing emotions "
+            "expressed in English text. The project integrates natural language "
+            "processing, neural network experimentation, text preprocessing, "
+            "model evaluation, software engineering, and cloud deployment in a "
+            "modular, production-oriented application. It reflects his interest "
+            "in turning machine learning experiments into accessible, "
+            "interactive, and practically deployable AI systems."
+        )
+
+    st.subheader("Contact and professional networks")
+    contact_columns = st.columns(2, gap="medium")
+    contact_links = (
+        (
+            "abdallah.nabil.ragab94@gmail.com",
+            "mailto:abdallah.nabil.ragab94@gmail.com",
+            ":material/mail:",
+        ),
+        (
+            "+20 101 895 6526",
+            "tel:+201018956526",
+            ":material/call:",
+        ),
+        (
+            "github.com/abdallahNabilRagab",
+            GITHUB_PROFILE,
+            ":material/code:",
+        ),
+        (
+            "linkedin.com/in/abdullah-nabil-51a6a727a",
+            "https://www.linkedin.com/in/abdullah-nabil-51a6a727a/",
+            ":material/business:",
+        ),
+    )
+    for index, (label, url, icon) in enumerate(contact_links):
+        with contact_columns[index % 2]:
+            st.link_button(label, url, icon=icon, width="stretch")
 
 st.divider()
 st.caption("DeepEmotion · Educational text classification · Powered by TensorFlow and Streamlit")
