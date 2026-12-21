@@ -33,6 +33,16 @@ EXAMPLES = {
 }
 MAX_BATCH = 50
 MAX_CHARS = 5000
+PAGE_OPTIONS = {
+    ":material/edit_note: Analyze text": "Analyze text",
+    ":material/table_chart: Batch analysis": "Batch analysis",
+    ":material/monitoring: Model performance": "Model performance",
+    ":material/info: About & methods": "About & methods",
+    ":material/person: About the Developer": "About the Developer",
+}
+GITHUB_PROFILE = "https://github.com/abdallahNabilRagab"
+GITHUB_REPOSITORY = "https://github.com/abdallahNabilRagab/DeepEmotion"
+LIVE_APP = "https://deepemotion-8bw35g93girc3sfmjjruhj.streamlit.app/"
 
 st.set_page_config(page_title="DeepEmotion | Emotion Intelligence", page_icon="🧠",
                    layout="wide", initial_sidebar_state="expanded")
@@ -148,22 +158,37 @@ def reset_single():
     st.session_state.pop("single_result", None)
 
 selection = read_json(MODEL_DIR/"selection.json").get("selected", {})
-model_ready = all((MODEL_DIR/f).is_file() for f in ("model.keras", "preprocessing.json"))
+try:
+    with st.spinner("Loading the selected trained model..."):
+        predictor()
+except Exception as exc:
+    model_ready = False
+    model_error = f"{type(exc).__name__}: {exc}"
+else:
+    model_ready = True
+    model_error = None
 
 with st.sidebar:
     st.markdown("## 🧠 DeepEmotion")
     st.caption("Emotion recognition from text")
-    page = st.radio("Navigation", ["Analyze text", "Batch analysis", "Model performance", "About & methods"], label_visibility="collapsed")
+    page_option = st.radio(
+        "Navigation",
+        tuple(PAGE_OPTIONS),
+        label_visibility="collapsed",
+    )
+    page = PAGE_OPTIONS[page_option]
     st.divider()
     st.markdown("**Model status**")
     if model_ready:
-        st.success("Trained artifacts available")
+        st.success("Selected model loaded and ready")
         if selection.get("architecture"):
             st.write("Architecture: " + str(selection["architecture"]))
         if selection.get("id"):
             st.caption("Selected experiment: " + str(selection["id"]))
     else:
-        st.warning("Trained artifacts not found")
+        st.error("Selected model could not be loaded")
+        with st.expander("Model load details"):
+            st.code(model_error)
     st.divider()
     st.markdown("**Supported emotions**")
     st.write(" ".join([f"{EMOTIONS[k][0]} {EMOTIONS[k][2]}" for k in EMOTIONS]))
@@ -304,7 +329,7 @@ elif page == "Model performance":
     if not metrics and not (RESULTS/"validation_comparison.csv").is_file():
         st.caption("Run the original training pipeline to generate measured results; no placeholder metrics are displayed.")
 
-else:
+elif page == "About & methods":
     hero()
     st.subheader("About the project")
     st.write("DeepEmotion is a supervised English multi-class emotion classifier developed as a Deep Learning final project. Its goal is to compare neural architectures and deploy the validation-selected model.")
@@ -322,7 +347,36 @@ else:
             description = image.stem.replace("_", " ")
             st.image(str(image), width="stretch",
                      alt=f"Aggregate exploratory analysis of {description}.")
-    st.markdown("**Developer:** Abdullah Nabil Ragab")
+else:
+    hero()
+    st.title("About the Developer")
+    profile, details = st.columns([1, 2], gap="large")
+    with profile:
+        with st.container(border=True):
+            st.markdown("## AN")
+            st.subheader("Abdullah Nabil Ragab")
+            st.caption("DeepEmotion developer")
+            st.link_button(
+                "GitHub profile",
+                GITHUB_PROFILE,
+                icon=":material/open_in_new:",
+                width="stretch",
+            )
+    with details:
+        with st.container(border=True):
+            st.subheader("Project focus")
+            st.write(
+                "DeepEmotion was developed as a Deep Learning final project, "
+                "exploring neural architectures for English text emotion "
+                "classification and deploying the validation-selected model."
+            )
+            st.markdown(f"**Project repository:** [DeepEmotion]({GITHUB_REPOSITORY})")
+            st.markdown(f"**Live application:** [Open DeepEmotion]({LIVE_APP})")
 
 st.divider()
 st.caption("DeepEmotion · Educational text classification · Powered by TensorFlow and Streamlit")
+st.markdown(
+    f"[GitHub repository]({GITHUB_REPOSITORY}) · "
+    f"[Developer profile]({GITHUB_PROFILE}) · "
+    f"[Live application]({LIVE_APP})"
+)
